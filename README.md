@@ -1,12 +1,33 @@
 # VitaGDPS-1p0
 
-Experimental soLoader build for the Android 1.0 APK. It executes the APK's original ARM library and reads its original assets. The VPK and source contain the loader only. The Android package and shader compiler are supplied separately.
+VitaGDPS-1p0 runs the original Android Geometry Dash 1.0 ARM library on PlayStation Vita and PS TV through a native loader. It uses the original game assets from your supported Android APK. The project is experimental, and community playtesting is ongoing.
 
-**Status:** Experimental. Community playtesting is ongoing.
+- [Experimental prerelease](https://github.com/OtterGamingGH/VitaGDPS-1p0/releases/tag/VitaGDPS-1p0) contains the VPK, data setup ZIP, and SHA-256 checksums.
+- [Level catalog](https://github.com/OtterGamingGH/VitaGDPS-1p0-LEVELDATA) documents online levels, creator credits, submissions, and compatibility.
 
-## Features
+| | |
+| --- | --- |
+| Game version | Geometry Dash 1.0 for Android |
+| Vita title ID | `GDAS00001` |
+| Game data | `ux0:data/vitagdps/` |
+| Saves | `ux0:data/vitagdps/save/` |
+| Downloading levels | Public GitHub catalog over HTTPS |
 
-The title ID is GDAS00001. Back up your save before installing over an earlier build. If you have an older data directory, move it from `ux0:data/GD1/` to `ux0:data/vitagdps/`. Open Search and use Most Recent or search for Level Easy (261212001). The [public GitHub catalog](https://github.com/OtterGamingGH/VitaGDPS-1p0-LEVELDATA) works without configuration. The previous cloud.txt is ignored. Quick searches use one catalog and empty results can show the original connection error.
+## Start here
+
+1. Download the VPK and data setup ZIP from the prerelease. Extract the ZIP and use Python 3 to run the included data preparer with your supported Geometry Dash 1.0 APK.
+
+   ```sh
+   python3 prepare_data.py 'Geometry Dash 1.0.apk' ./vitagdps
+   ```
+
+2. Copy the resulting `vitagdps` folder into `ux0:data/` and install the VPK. Confirm that `ux0:data/vitagdps/game.apk` and `ux0:data/vitagdps/libgame.so` are present.
+3. Set up `libshacccg.suprx` on your Vita or PS TV. In Vita3K, put it in the emulator’s `ur0/data/` and copy the game data into the emulator’s configured `ux0/data/vitagdps/`.
+4. Launch the game and open **More Games** or **Editor → Search**. Choose **Most Recent**, or search for **Level Easy** (`261212001`). Open a result and select **Get It**.
+
+Back up your save before upgrading. If you have data from a build that used `ux0:data/GD1/`, move it to `ux0:data/vitagdps/`. The data preparer checks the native library against the supported APK hash, preserves the APK for Cocos2d-x asset reads, and extracts assets for the audio adapter.
+
+## Controls and features
 
 - Moving either stick shows and moves the cursor in menus. Touching the front screen hides it. It stays hidden during active gameplay, where Cross jumps and Start pauses. Once paused, move either stick to use the cursor. Left stick is precise and right stick is fast. Cross clicks or drags in menus. Use Circle to go back.
 - More Games opens the online level search. Email Support uses its original game behavior. In-app bug reporting and crash-report prompts have been removed.
@@ -16,7 +37,7 @@ The title ID is GDAS00001. Back up your save before installing over an earlier b
 - L places a practice checkpoint and R removes the last one.
 - Tap a name or search field to open the Vita IME. Confirm to replace the text, or cancel to keep the previous entry. Input is limited to printable ASCII and the game's own filters.
 - The PSN name seeds a fresh profile only. Confirming a nickname saves the game manager immediately. The ID stays on the Vita.
-- Share Level requires a personal GitHub token in `ux0:data/vitagdps/github-token.txt`. Regular players use classic tokens with only `public_repo`. The repository owner can use a fine-grained token restricted to this repository with Issues write access. Keep the token file private. The Vita posts an issue over HTTPS and SELECT shows the submission status. Valid player submissions publish automatically after validation. The owner can retry with `/publish`.
+- Share Level requires a personal GitHub token in `ux0:data/vitagdps/github-token.txt`. Regular players use classic tokens with only `public_repo`. The repository owner can use a fine-grained token restricted to the level catalog repository with Issues read and write access. Keep the token file private. The Vita posts an issue over HTTPS and SELECT shows the submission status. Valid player submissions publish automatically after validation. The owner can retry with `/publish`.
 - The pause adapter keeps an existing paused track during the game's play, seek and resume sequence. The level indicator now refreshes while the page is moving.
 
 
@@ -26,25 +47,14 @@ The title ID is GDAS00001. Back up your save before installing over an earlier b
 - The game's network check reads the Vita's connection state. The GitHub catalog supports search, downloads and submissions. Likes and difficulty votes open public issues using github-token.txt. The first validated download with a token asks whether to share this and future downloads publicly. Yes creates count-downloads.txt. No creates private-downloads.txt. Remove both files in ux0:data/vitagdps to choose again. Existing opt-ins remain valid. Successful downloads and accepted GitHub submissions are recorded once per level and action in ux0:data/vitagdps/level-activity.txt. Anonymous downloads stay local. Public counts are unique per GitHub account and update after GitHub Actions processes the issue. See [stats.json](https://github.com/OtterGamingGH/VitaGDPS-1p0-LEVELDATA/blob/main/levels/stats.json).
 - Tap Rate in Options or use the icon garage's review prompt to unlock the Supporter icon locally. The port saves the award without contacting a store.
 
-## Downloads and setup
+## Online play and troubleshooting
 
-[GitHub Releases](https://github.com/OtterGamingGH/VitaGDPS-1p0/releases) provides the VPK, data setup ZIP and checksums.
+- **Downloads work anonymously.** The client reads the public catalog from GitHub. The older `cloud.txt` setting is ignored. Quick searches use the shared catalog, and an empty result may show the original connection error.
+- **Playtesting conversions.** Geometry Dash 1.0 uses its original physics. The catalog dropped 54 levels made in later versions because a classic object set alone could leave jumps or ship sections tuned for newer physics. Community feedback on the remaining levels is welcome.
+- **Report a problem.** Include your Vita or PS TV model, or your Vita3K build, along with the VPK version and steps to reproduce it. For a level issue, include the VitaGDPS ID and the percent or obstacle where it happens. Use the client’s Issues tab for loader problems and the catalog’s Issues tab for specific levels.
+- **Save location.** Back up `ux0:data/vitagdps/save/` before reinstalling or moving data. The original Android encrypted save format is unsupported.
 
-- [Retail VPK](https://github.com/OtterGamingGH/VitaGDPS-1p0/raw/refs/heads/main/downloads/VitaGDPS-1p0.vpk)
-- [Data setup ZIP](https://github.com/OtterGamingGH/VitaGDPS-1p0/raw/refs/heads/main/downloads/VitaGDPS-1p0-Data-Setup.zip)
-- [SHA-256 checksums](downloads/SHA256SUMS)
-
-1. On a PC with Python 3, run:
-
-   ```sh
-   python3 prepare_data.py 'Geometry Dash 1.0.apk' ./vitagdps
-   ```
-
-2. Copy the resulting `vitagdps` folder into `ux0:data/` and install the retail VPK. The files should be at `ux0:data/vitagdps/game.apk` and `ux0:data/vitagdps/libgame.so`.
-3. Set up `libshacccg.suprx` on your Vita or PSTV. For Vita3K, put it in the emulator’s `ur0/data/`. Place the game data under the emulator’s configured `ux0/data/vitagdps/` directory.
-4. Use the touchscreen or the analog pointer in menus. Save data goes under `ux0:data/vitagdps/save/`.
-
-The data preparer checks the native library SHA-256 against the supported APK. It stages the intact APK for Cocos2d-x ZIP reads and the extracted assets for the Vita audio adapter.
+[Client issues](https://github.com/OtterGamingGH/VitaGDPS-1p0/issues) · [Catalog issues](https://github.com/OtterGamingGH/VitaGDPS-1p0-LEVELDATA/issues)
 
 ## Build
 
