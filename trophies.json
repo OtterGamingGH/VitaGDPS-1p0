@@ -1,0 +1,152 @@
+[
+  [
+    "geometry.ach.level01a",
+    "Stereo Bump",
+    "Complete \"Stereo Madness\" in Practice mode",
+    "B"
+  ],
+  [
+    "geometry.ach.level01b",
+    "Stereo Madness!",
+    "Complete \"Stereo Madness\" in Normal mode",
+    "B"
+  ],
+  [
+    "geometry.ach.level02a",
+    "On my way",
+    "Complete \"Back On Track\" in Practice mode",
+    "B"
+  ],
+  [
+    "geometry.ach.level02b",
+    "Back On Track!",
+    "Complete \"Back On Track\" in Normal mode",
+    "B"
+  ],
+  [
+    "geometry.ach.level03a",
+    "Polarbear",
+    "Complete \"Polargeist\" in Practice mode",
+    "B"
+  ],
+  [
+    "geometry.ach.level03b",
+    "Polargeist!",
+    "Complete \"Polargeist\" in Normal mode",
+    "S"
+  ],
+  [
+    "geometry.ach.level04a",
+    "Dehydrated",
+    "Complete \"Dry Out\" in Practice mode",
+    "B"
+  ],
+  [
+    "geometry.ach.level04b",
+    "Dry Out!",
+    "Complete \"Dry Out\" in Normal mode",
+    "S"
+  ],
+  [
+    "geometry.ach.level05a",
+    "All your base...",
+    "Complete \"Base After Base\" in Practice mode",
+    "B"
+  ],
+  [
+    "geometry.ach.level05b",
+    "Base After Base!",
+    "Complete \"Base After Base\" in Normal mode",
+    "S"
+  ],
+  [
+    "geometry.ach.level06a",
+    "Hold on",
+    "Complete \"Cant Let Go\" in Practice mode",
+    "S"
+  ],
+  [
+    "geometry.ach.level06b",
+    "Cant Let Go!",
+    "Complete \"Cant Let Go\" in Normal mode",
+    "G"
+  ],
+  [
+    "geometry.ach.level07a",
+    "Hop Hop...",
+    "Complete \"Jumper\" in Practice mode",
+    "S"
+  ],
+  [
+    "geometry.ach.level07b",
+    "Jumper!",
+    "Complete \"Jumper\" in Normal mode",
+    "G"
+  ],
+  [
+    "geometry.ach.custom01",
+    "Challenger",
+    "Complete a user created level in Normal mode",
+    "B"
+  ],
+  [
+    "geometry.ach.custom02",
+    "Master",
+    "Complete 10 user created levels in Normal mode",
+    "G"
+  ],
+  [
+    "geometry.ach.rate",
+    "Supporter",
+    "Rate \"Geometry Dash\" and let us know what you think",
+    "B"
+  ],
+  [
+    "geometry.ach.jump01",
+    "Bounce",
+    "Jump 1000 times",
+    "B"
+  ],
+  [
+    "geometry.ach.jump02",
+    "I like jumping",
+    "Jump 10000 times",
+    "S"
+  ],
+  [
+    "geometry.ach.attempt01",
+    "U can do it!",
+    "Do 100 attempts",
+    "B"
+  ],
+  [
+    "geometry.ach.attempt02",
+    "Trial and error",
+    "Do 500 attempts",
+    "S"
+  ],
+  [
+    "geometry.ach.like",
+    "Helper",
+    "Like an online level",
+    "B"
+  ],
+  [
+    "geometry.ach.rateDiff",
+    "Guide",
+    "Rate the difficulty of an online level",
+    "B"
+  ],
+  [
+    "geometry.ach.submit",
+    "Creator",
+    "Create and submit a custom level",
+    "S"
+  ],
+  [
+    "geometry.ach.moreGames",
+    "RobTop Gamer",
+    "Tap the More Games button!",
+    "B"
+  ]
+]

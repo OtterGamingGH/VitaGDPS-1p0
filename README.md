@@ -28,6 +28,10 @@ The title ID is GDAS00001. Back up your save before installing over an earlier b
 
 ## Downloads and setup
 
+- [Retail VPK](https://github.com/OtterGamingGH/VitaGDPS-1p0/raw/refs/heads/main/downloads/VitaGDPS-1p0.vpk)
+- [Data setup ZIP](https://github.com/OtterGamingGH/VitaGDPS-1p0/raw/refs/heads/main/downloads/VitaGDPS-1p0-Data-Setup.zip)
+- [SHA-256 checksums](downloads/SHA256SUMS)
+
 1. On a PC with Python 3, run:
 
    ```sh
@@ -54,6 +58,8 @@ cmake --build build-vita3k
 The two targets share title ID `GDAS00001`. Both default to the VM-domain allocator, the soft-float GXM viewport call, and the same vitaGL options as the original Vita3K VPK that rendered on retail hardware. The compatibility build has no Kubridge dependency. For comparison, `-DGD1_COMPAT_RENDERER=OFF` on a hardware build selects the previous Kubridge loader and hard-float viewport wrapper. The Vita3K build exposes a smoke-test input endpoint. Write `tap 480 258` or `back` to `ux0:data/vitagdps/test-command` to inject input on the next polling interval. The test target can also take a guest framebuffer dump with `capture`. Prefer an emulator-window screenshot for graphics validation because guest framebuffer downloads depend on the emulator's renderer and surface-sync settings.
 
 ## Scope
+
+The packaged Android compatibility files use a generic CPU and memory profile. The bundled urandom file is a synthetic fixture for the guest compatibility path. The loader uses its Vita networking stack for HTTPS.
 
 The Android ad, billing, and analytics callbacks are disabled. The original HTTP worker is replaced by a background HTTPS client. The retail VPK has no file-based test input. The Vita build stores local save strings without Android's Java encryption. Existing Android encrypted saves are not supported. The audio adapter streams MP3 music through SDL2_mixer and loads the original Ogg effects. Per-effect pitch is currently ignored.
 
