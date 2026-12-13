@@ -54,8 +54,10 @@ static bool check_test_command(void) {
     remove(DATA_PATH "test-command");
     float x, y;
     if (sscanf(line, "tap %f %f", &x, &y) == 2) {
+        controls_front_touch(true);
         controls_handler_touch(254, x, y, CONTROLS_ACTION_DOWN);
         controls_handler_touch(254, x, y, CONTROLS_ACTION_UP);
+        controls_front_touch(false);
         l_info("Test touch at %d,%d delivered", (int)x, (int)y);
     } else if (sscanf(line,"stick %f %f",&x,&y)==2) {
         for (int i=0;i<40;i++) controls_handler_analog(CONTROLS_STICK_RIGHT,x,y,CONTROLS_ACTION_MOVE);
@@ -123,7 +125,12 @@ static void apply_local_player_name(void) {
 }
 
 static float cx=480,cy=272;
-static bool cursor, dragging;
+static bool cursor, dragging, front_touch;
+
+void controls_front_touch(bool active) {
+    front_touch = active;
+    if (active) cursor = false;
+}
 extern bool playing_now(void);
 static void cursor_rect(int x,int y,int w,int h) {
     if (x<0) { w+=x; x=0; }
@@ -136,6 +143,10 @@ static void cursor_rect(int x,int y,int w,int h) {
 }
 static void pointer_draw(void) {
     if (!cursor) return;
+    if (playing_now()) {
+        cursor = false;
+        return;
+    }
     GLint box[4];
     GLfloat color[4];
     GLboolean mask[4];
@@ -253,7 +264,7 @@ int main(void) {
 void controls_handler_key(int32_t keycode, ControlsAction action) {
     static unsigned jump;
     if (keycode==AKEYCODE_BUTTON_A) {
-        if (action==CONTROLS_ACTION_DOWN && cursor && (!playing_now() || (cx>900 && cy<65))) dragging=true;
+        if (action==CONTROLS_ACTION_DOWN && cursor && !playing_now()) dragging=true;
         if (dragging) {
             if (action==CONTROLS_ACTION_UP) dragging=false;
             controls_handler_touch(253,cx,cy,action);
@@ -288,7 +299,7 @@ void controls_handler_touch(int32_t id, float x, float y, ControlsAction action)
 }
 
 void controls_handler_analog(ControlsStickId which, float x, float y, ControlsAction action) {
-    if ((!x && !y) || action==CONTROLS_ACTION_UP) return;
+    if (front_touch || (!x && !y) || action==CONTROLS_ACTION_UP) return;
     float speed=which==CONTROLS_STICK_LEFT?6:12;
     cursor=true;
     cx+=speed*x; cy+=speed*y;

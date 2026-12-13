@@ -8,7 +8,7 @@ Experimental soLoader build for the Android 1.0 APK. It executes the APK's origi
 
 The title ID is GDAS00001. Back up your save before installing over an earlier build. If you have an older data directory, move it from `ux0:data/GD1/` to `ux0:data/vitagdps/`. Open Search and use Most Recent or search for Level Easy (261212001). The [public GitHub catalog](https://github.com/OtterGamingGH/VitaGDPS-1p0-LEVELDATA) works without configuration. The previous cloud.txt is ignored. Quick searches use one catalog and empty results can show the original connection error.
 
-- The cursor starts hidden. Moving either stick shows and moves it. Controller ports 0 through 4 are checked. Cross jumps in gameplay except when pointing at the pause button. Left stick is precise, right stick is fast. Cross clicks or drags. Start pauses to access the pointer in gameplay. Use Circle to go back.
+- Moving either stick shows and moves the cursor in menus. Touching the front screen hides it. It stays hidden during active gameplay, where Cross jumps and Start pauses. Once paused, move either stick to use the cursor. Left stick is precise and right stick is fast. Cross clicks or drags in menus. Use Circle to go back.
 - More Games opens the online level search. Email Support uses its original game behavior. In-app bug reporting and crash-report prompts have been removed.
 
 - Cross or D-pad Up jumps. Holding both keeps the jump held until both are released.
@@ -27,6 +27,8 @@ The title ID is GDAS00001. Back up your save before installing over an earlier b
 - Tap Rate in Options or use the icon garage's review prompt to unlock the Supporter icon locally. The port saves the award without contacting a store.
 
 ## Downloads and setup
+
+[GitHub Releases](https://github.com/OtterGamingGH/VitaGDPS-1p0/releases) provides the VPK, data setup ZIP and checksums.
 
 - [Retail VPK](https://github.com/OtterGamingGH/VitaGDPS-1p0/raw/refs/heads/main/downloads/VitaGDPS-1p0.vpk)
 - [Data setup ZIP](https://github.com/OtterGamingGH/VitaGDPS-1p0/raw/refs/heads/main/downloads/VitaGDPS-1p0-Data-Setup.zip)

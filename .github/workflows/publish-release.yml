@@ -1,0 +1,41 @@
+name: Publish VitaGDPS-1p0 release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publish-release.yml
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.repository == 'OtterGamingGH/VitaGDPS-1p0'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify the release files
+        working-directory: downloads
+        run: sha256sum --check SHA256SUMS
+      - name: Publish the prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > "${RUNNER_TEMP}/vitagdps-notes.md" <<'NOTES'
+          VitaGDPS-1p0 is an experimental Vita and PS TV port.
+
+          - Touching the front screen hides the cursor.
+          - The cursor stays hidden during active gameplay.
+          - Move either stick to bring back the cursor in menus and while paused.
+
+          Install the retail VPK and use the Data Setup ZIP with your own Geometry Dash 1.0 Android APK.
+          NOTES
+          gh release create VitaGDPS-1p0 \
+            downloads/VitaGDPS-1p0.vpk \
+            downloads/VitaGDPS-1p0-Data-Setup.zip \
+            downloads/SHA256SUMS \
+            --target "$GITHUB_SHA" --title "VitaGDPS-1p0" --prerelease \
+            --notes-file "${RUNNER_TEMP}/vitagdps-notes.md"

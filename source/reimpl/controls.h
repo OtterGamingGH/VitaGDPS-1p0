@@ -13,6 +13,7 @@
 #ifndef SOLOADER_CONTROLS_H
 #define SOLOADER_CONTROLS_H
 
+#include <stdbool.h>
 #include <stdint.h>
 
 #define LEFT_ANALOG_DEADZONE  0.16f
@@ -30,6 +31,7 @@ typedef enum ControlsStickId {
 } ControlsStickId;
 
 extern void controls_handler_key(int32_t keycode, ControlsAction action);
+void controls_front_touch(bool active);
 extern void controls_handler_touch(int32_t id, float x, float y, ControlsAction action);
 extern void controls_handler_analog(ControlsStickId which, float x, float y, ControlsAction action);
 

@@ -63,7 +63,8 @@ static SceTouchData touch;
 static SceTouchData touch_old;
 
 void poll_touch() {
-    sceTouchPeek(SCE_TOUCH_PORT_FRONT, &touch, 1);
+    if (sceTouchPeek(SCE_TOUCH_PORT_FRONT, &touch, 1) <= 0) return;
+    controls_front_touch(touch.reportNum != 0);
 
     for (int i = 0; i < touch.reportNum; i++) {
         float x = (float) touch.report[i].x * 960.f / 1920.0f;
